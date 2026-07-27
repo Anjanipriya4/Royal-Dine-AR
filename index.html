@@ -1,0 +1,1096 @@
+```html id="h2v9qm"
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+    <link rel="icon" href="favicon.ico">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>ROYAL DINE</title>
+
+    <style>
+
+        * {
+
+            box-sizing: border-box;
+
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+
+            margin: 0;
+
+            padding: 0;
+
+            overflow: hidden;
+
+            font-family: 'Segoe UI', sans-serif;
+
+            background: #0f172a;
+
+            color: white;
+
+            height: 100vh;
+        }
+
+        /* ========================= */
+        /* WELCOME UI */
+        /* ========================= */
+
+        #welcomeUI {
+
+            position: fixed;
+
+            inset: 0;
+
+            background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            z-index: 999;
+
+            padding: 20px;
+
+            text-align: center;
+        }
+
+        h1 {
+
+            font-size: 40px;
+
+            margin-bottom: 20px;
+        }
+
+        button {
+
+            background: #f59e0b;
+
+            color: white;
+
+            border: none;
+
+            padding: 12px 22px;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            font-weight: bold;
+        }
+
+        button:hover {
+
+            background: #fbbf24;
+        }
+
+        #userForm,
+        #welcomeScreen,
+        #foodMenu {
+
+            display: none;
+
+            flex-direction: column;
+
+            gap: 12px;
+
+            width: 100%;
+
+            max-width: 320px;
+        }
+
+        input {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            border: none;
+
+            font-size: 16px;
+        }
+
+        /* ========================= */
+        /* FOOD MENU */
+        /* ========================= */
+
+        #foodMenu {
+
+            max-height: 65vh;
+
+            overflow-y: auto;
+
+            padding: 10px;
+        }
+
+        #foodMenu button {
+
+            width: 100%;
+
+            min-height: 55px;
+
+            background: rgba(255,255,255,0.08);
+
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        /* ========================= */
+        /* NEEDLE ENGINE */
+        /* ========================= */
+
+        needle-engine {
+
+            position: absolute;
+
+            inset: 0;
+
+            width: 100vw;
+
+            height: 100vh;
+
+            display: none;
+
+            z-index: 1;
+        }
+
+        /* ========================= */
+        /* PROFILE */
+        /* ========================= */
+
+        #profileContainer {
+
+            position: fixed;
+
+            top: 20px;
+
+            right: 20px;
+
+            z-index: 1000;
+
+            display: none;
+        }
+
+        #profileIcon {
+
+            width: 50px;
+
+            height: 50px;
+
+            border-radius: 50%;
+
+            background: orange;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-weight: bold;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+            border: 2px solid white;
+        }
+
+        #profileMenu {
+
+            display: none;
+
+            flex-direction: column;
+
+            position: absolute;
+
+            top: 60px;
+
+            right: 0;
+
+            background: white;
+
+            padding: 8px;
+
+            border-radius: 12px;
+
+            min-width: 180px;
+        }
+
+        #profileMenu button {
+
+            background: transparent;
+
+            color: black;
+
+            text-align: left;
+        }
+
+        /* ========================= */
+        /* PROFILE POPUP */
+        /* ========================= */
+
+        #profilePopup {
+
+            position: fixed;
+
+            top: 50%;
+
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            width: 90%;
+
+            max-width: 350px;
+
+            background: white;
+
+            color: black;
+
+            padding: 20px;
+
+            border-radius: 20px;
+
+            display: none;
+
+            flex-direction: column;
+
+            gap: 12px;
+
+            z-index: 3000;
+        }
+
+        /* ========================= */
+        /* CART BAR */
+        /* ========================= */
+
+        #cartBar {
+
+            position: fixed;
+
+            right: 20px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 190px;
+
+            background: rgba(15,23,42,0.95);
+
+            backdrop-filter: blur(10px);
+
+            border-radius: 20px;
+
+            padding: 20px;
+
+            display: none;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            gap: 15px;
+
+            z-index: 1000;
+        }
+
+        #itemControls {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        #itemControls button {
+
+            width: 40px;
+
+            height: 40px;
+
+            border-radius: 50%;
+
+            padding: 0;
+
+            font-size: 22px;
+        }
+
+        #itemCount {
+
+            font-size: 20px;
+
+            font-weight: bold;
+        }
+
+        #foodPrice {
+
+            font-size: 24px;
+
+            font-weight: bold;
+
+            color: #10b981;
+        }
+
+        /* ========================= */
+        /* GO TO CART */
+        /* ========================= */
+
+        #goToCartBtn {
+
+            position: fixed;
+
+            top: 20px;
+
+            left: 20px;
+
+            background: #10b981;
+
+            padding: 12px 18px;
+
+            border-radius: 12px;
+
+            display: none;
+
+            z-index: 1000;
+        }
+
+        /* ========================= */
+        /* CART POPUP */
+        /* ========================= */
+
+        #cartPopup {
+
+            position: fixed;
+
+            top: 50%;
+
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            width: 90%;
+
+            max-width: 400px;
+
+            background: white;
+
+            color: black;
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            display: none;
+
+            flex-direction: column;
+
+            gap: 15px;
+
+            z-index: 5000;
+        }
+
+        #cartItems {
+
+            max-height: 300px;
+
+            overflow-y: auto;
+        }
+
+        .cartItem {
+
+            background: #f1f5f9;
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            margin-bottom: 12px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- WELCOME -->
+    <!-- ========================= -->
+
+    <div id="welcomeUI">
+
+        <h1>ROYAL DINE</h1>
+
+        <button id="startBtn">
+            Get Started
+        </button>
+
+        <!-- USER FORM -->
+
+        <div id="userForm">
+
+            <input
+                type="text"
+                id="userName"
+                placeholder="Enter Your Name">
+
+            <input
+                type="tel"
+                id="userPhone"
+                placeholder="Enter Phone Number">
+
+            <button id="continueBtn">
+                Continue
+            </button>
+
+        </div>
+
+        <!-- WELCOME SCREEN -->
+
+        <div id="welcomeScreen">
+
+            <h2>
+                Welcome To Royal Dine 🍽️
+            </h2>
+
+            <p>
+                Experience AR Food Menu Vision
+            </p>
+
+            <button id="exploreBtn">
+                Explore Menu
+            </button>
+
+        </div>
+
+        <!-- FOOD MENU -->
+
+        <div id="foodMenu">
+
+            <button onclick="openFood('Pizza')">
+                Pizza
+            </button>
+
+            <button onclick="openFood('GulabJamun')">
+                Gulab Jamun
+            </button>
+
+            <button onclick="openFood('AlooParatha')">
+                Aloo Paratha
+            </button>
+
+            <button onclick="openFood('EggCurry')">
+                Egg Curry
+            </button>
+
+            <button onclick="openFood('Burger')">
+                Burger
+            </button>
+
+            <button onclick="openFood('ButterNaan')">
+                Butter Naan
+            </button>
+
+            <button onclick="openFood('Samosa')">
+                Samosa
+            </button>
+
+            <button onclick="openFood('FishCurry')">
+                Fish Curry
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- NEEDLE ENGINE -->
+
+    <needle-engine id="scene"></needle-engine>
+
+    <!-- PROFILE -->
+
+    <div id="profileContainer">
+
+        <div id="profileIcon">
+            ?
+        </div>
+
+        <div id="profileMenu">
+
+            <button onclick="showProfileDetails()">
+                👤 Profile Details
+            </button>
+
+            <button onclick="openSettings()">
+                ⚙ Settings
+            </button>
+
+            <button onclick="logoutUser()">
+                🚪 Logout
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- CART BAR -->
+
+    <div id="cartBar">
+
+        <button id="addToCartBtn">
+            Add To Cart
+        </button>
+
+        <button
+            onclick="showFoodMenu()"
+            style="background:#475569">
+            Order More
+        </button>
+
+        <div id="itemControls">
+
+            <button id="minusBtn">
+                -
+            </button>
+
+            <span id="itemCount">
+                1
+            </span>
+
+            <button id="plusBtn">
+                +
+            </button>
+
+        </div>
+
+        <div id="foodPrice">
+            ₹0
+        </div>
+
+    </div>
+
+    <!-- GO TO CART -->
+
+    <div id="goToCartBtn"
+        onclick="openCart()">
+
+        🛒 Cart
+        (<span id="cartCount">0</span>)
+
+    </div>
+
+    <!-- PROFILE POPUP -->
+
+    <div id="profilePopup">
+
+        <h2>
+            Profile Details
+        </h2>
+
+        <input
+            type="text"
+            id="editName"
+            placeholder="Update Name">
+
+        <input
+            type="tel"
+            id="editPhone"
+            placeholder="Update Phone">
+
+        <button onclick="saveProfile()">
+            Save Changes
+        </button>
+
+        <button
+            onclick="closeProfilePopup()"
+            style="background:#94a3b8">
+            Close
+        </button>
+
+    </div>
+
+    <!-- CART POPUP -->
+
+    <div id="cartPopup">
+
+        <h2>
+            Your Cart
+        </h2>
+
+        <div id="cartItems"></div>
+
+        <h3 id="grandTotal">
+            Total: ₹0
+        </h3>
+
+        <button onclick="placeOrder()">
+            Place Order
+        </button>
+
+        <button
+            onclick="closeCart()"
+            style="background:#94a3b8">
+            Close
+        </button>
+
+    </div>
+
+    <!-- NEEDLE SCRIPTS -->
+
+    <script type="module"
+        src="./src/generated/gen.js"></script>
+
+    <script type="module"
+        src="./src/main.ts"></script>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const foodPrices = {
+
+            Pizza: 299,
+
+            GulabJamun: 120,
+
+            AlooParatha: 180,
+
+            EggCurry: 240,
+
+            Burger: 199,
+
+            ButterNaan: 80,
+
+            Samosa: 60,
+
+            FishCurry: 350
+        };
+
+        let itemQuantity = 1;
+
+        let cart = [];
+
+        let currentFood = "";
+
+        // =========================
+        // START
+        // =========================
+
+        document.getElementById("startBtn").onclick = () => {
+
+            document.getElementById("startBtn").style.display =
+                "none";
+
+            document.getElementById("userForm").style.display =
+                "flex";
+        };
+
+        // =========================
+        // CONTINUE
+        // =========================
+
+        document.getElementById("continueBtn").onclick = () => {
+
+            const name =
+                document.getElementById("userName").value.trim();
+
+            const phone =
+                document.getElementById("userPhone").value.trim();
+
+            if (!name || !phone) {
+
+                alert("Please Fill Details");
+
+                return;
+            }
+
+            document.getElementById("profileIcon").innerText =
+                name.charAt(0).toUpperCase();
+
+            document.getElementById("userForm").style.display =
+                "none";
+
+            document.getElementById("welcomeScreen").style.display =
+                "flex";
+        };
+
+        // =========================
+        // EXPLORE MENU
+        // =========================
+
+        document.getElementById("exploreBtn").onclick = () => {
+
+            document.getElementById("welcomeScreen").style.display =
+                "none";
+
+            document.getElementById("foodMenu").style.display =
+                "flex";
+
+            document.getElementById("profileContainer").style.display =
+                "block";
+
+            document.getElementById("goToCartBtn").style.display =
+                "block";
+        };
+
+        // =========================
+        // PROFILE
+        // =========================
+
+        document.getElementById("profileIcon").onclick = () => {
+
+            const menu =
+                document.getElementById("profileMenu");
+
+            menu.style.display =
+                menu.style.display === "flex"
+                ? "none"
+                : "flex";
+        };
+
+        function showProfileDetails() {
+
+            document.getElementById("profilePopup").style.display =
+                "flex";
+
+            document.getElementById("editName").value =
+                document.getElementById("userName").value;
+
+            document.getElementById("editPhone").value =
+                document.getElementById("userPhone").value;
+        }
+
+        function closeProfilePopup() {
+
+            document.getElementById("profilePopup").style.display =
+                "none";
+        }
+
+        function saveProfile() {
+
+            const name =
+                document.getElementById("editName").value;
+
+            document.getElementById("userName").value =
+                name;
+
+            document.getElementById("profileIcon").innerText =
+                name.charAt(0).toUpperCase();
+
+            alert("Profile Updated ✅");
+
+            closeProfilePopup();
+        }
+
+        function openSettings() {
+
+            alert("Settings Coming Soon ⚙");
+        }
+
+        function logoutUser() {
+
+            location.reload();
+        }
+
+        // =========================
+        // OPEN FOOD
+        // =========================
+
+        function openFood(foodName) {
+
+            currentFood = foodName;
+
+            document.getElementById("welcomeUI").style.display =
+                "none";
+
+            document.getElementById("scene").style.display =
+                "block";
+
+            document.getElementById("cartBar").style.display =
+                "flex";
+
+            itemQuantity = 1;
+
+            updatePriceDisplay();
+
+            waitForFoodManager(foodName);
+        }
+
+        function updatePriceDisplay() {
+
+            const total =
+                (foodPrices[currentFood] || 0) * itemQuantity;
+
+            document.getElementById("itemCount").innerText =
+                itemQuantity;
+
+            document.getElementById("foodPrice").innerText =
+                "₹" + total;
+        }
+
+        document.getElementById("plusBtn").onclick = () => {
+
+            itemQuantity++;
+
+            updatePriceDisplay();
+        };
+
+        document.getElementById("minusBtn").onclick = () => {
+
+            if (itemQuantity > 1) {
+
+                itemQuantity--;
+
+                updatePriceDisplay();
+            }
+        };
+
+        document.getElementById("addToCartBtn").onclick = () => {
+
+            cart.push({
+
+                name: currentFood,
+
+                quantity: itemQuantity,
+
+                price:
+                    foodPrices[currentFood] * itemQuantity
+            });
+
+            document.getElementById("cartCount").innerText =
+                cart.length;
+
+            alert(currentFood + " Added To Cart ✅");
+        };
+
+        // =========================
+        // SHOW MENU
+        // =========================
+
+        function showFoodMenu() {
+
+            document.getElementById("welcomeUI").style.display =
+                "flex";
+
+            document.getElementById("foodMenu").style.display =
+                "flex";
+
+            document.getElementById("scene").style.display =
+                "none";
+
+            document.getElementById("cartBar").style.display =
+                "none";
+        }
+
+        // =========================
+        // OPEN CART
+        // =========================
+
+        function openCart() {
+
+            const popup =
+                document.getElementById("cartPopup");
+
+            const list =
+                document.getElementById("cartItems");
+
+            popup.style.display =
+                "flex";
+
+            list.innerHTML = "";
+
+            let total = 0;
+
+            cart.forEach((item, index) => {
+
+                total += item.price;
+
+                list.innerHTML += `
+
+                <div class="cartItem">
+
+                    <div>
+
+                        <b>${item.name}</b>
+
+                        <div style="
+                            margin-top:10px;
+                            display:flex;
+                            align-items:center;
+                            gap:10px;
+                        ">
+
+                            <button
+                                onclick="decreaseCartItem(${index})"
+                                style="
+                                    width:32px;
+                                    height:32px;
+                                    border-radius:50%;
+                                    padding:0;
+                                    font-size:20px;
+                                ">
+                                -
+                            </button>
+
+                            <span style="
+                                font-weight:bold;
+                                font-size:16px;
+                            ">
+                                ${item.quantity}
+                            </span>
+
+                            <button
+                                onclick="increaseCartItem(${index})"
+                                style="
+                                    width:32px;
+                                    height:32px;
+                                    border-radius:50%;
+                                    padding:0;
+                                    font-size:20px;
+                                ">
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div style="
+                        font-weight:bold;
+                        font-size:20px;
+                    ">
+                        ₹${item.price}
+                    </div>
+
+                </div>
+                `;
+            });
+
+            document.getElementById("grandTotal").innerText =
+                "Total: ₹" + total;
+        }
+
+        // =========================
+        // INCREASE CART ITEM
+        // =========================
+
+        function increaseCartItem(index) {
+
+            const item =
+                cart[index];
+
+            const singlePrice =
+                foodPrices[item.name];
+
+            item.quantity++;
+
+            item.price =
+                item.quantity * singlePrice;
+
+            openCart();
+        }
+
+        // =========================
+        // DECREASE CART ITEM
+        // =========================
+
+        function decreaseCartItem(index) {
+
+            const item =
+                cart[index];
+
+            const singlePrice =
+                foodPrices[item.name];
+
+            if (item.quantity > 1) {
+
+                item.quantity--;
+
+                item.price =
+                    item.quantity * singlePrice;
+
+            } else {
+
+                cart.splice(index, 1);
+            }
+
+            document.getElementById("cartCount").innerText =
+                cart.length;
+
+            openCart();
+        }
+
+        // =========================
+        // CLOSE CART
+        // =========================
+
+        function closeCart() {
+
+            document.getElementById("cartPopup").style.display =
+                "none";
+        }
+
+        // =========================
+        // PLACE ORDER
+        // =========================
+
+        function placeOrder() {
+
+            alert("Order Placed Successfully 🎉");
+
+            cart = [];
+
+            document.getElementById("cartCount").innerText =
+                "0";
+
+            closeCart();
+        }
+
+        // =========================
+        // NEEDLE ENGINE
+        // =========================
+
+        function waitForFoodManager(foodName) {
+
+            if (window.showFood) {
+
+                window.showFood(foodName);
+
+            } else {
+
+                setTimeout(() => {
+
+                    waitForFoodManager(foodName);
+
+                }, 200);
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
+```
